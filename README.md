@@ -33,6 +33,7 @@ Auditor agent red-teams every draft for overclaims before you ever see it.
 | [CAIQ-Lite, onboarded](benchmark/caiq-lite-benchmark-onboarded-memo.md) (after 45-min interview) | 124 | 118 (95%) | 4 | 2 | ~12 min |
 | [CAIQ-Lite, Relay onboarded](benchmark/caiq-lite-benchmark-relay-memo.md) (second corpus) | 124 | 116 (94%) | 5 | 3 | ~17 min |
 | [Relay demo](relay-coverage-memo.md) (run live by the deployed product) | 15 | 9 (60%) | 4 | 2 | ~12 min |
+| [Format gauntlet](demo/acme-format-gauntlet-memo.md) (hostile custom format, same corpus) | 12 | 4 (33%) | 7 | 1 | ~11 min |
 
 Zero fabrications in every run — including honest, documented "no" answers
 (no bug bounty, no SBOMs, no CMK). An evidenced "no" is a 🟢, because
@@ -106,6 +107,13 @@ The repo ships a complete worked example against a fictional company:
    ([demo/acme-gap-answers.md](demo/acme-gap-answers.md)), and
    [run 2](demo/acme-demo-completed-run2.csv) hits 13/15 🟢 with a ~2-minute
    review.
+6. **Watch it handle a hostile format:** the
+   [format gauntlet](demo/acme-format-gauntlet-memo.md) runs a custom
+   procurement sheet — its own column schema, compound questions, a
+   reverse-polarity "confirm you do NOT…", and a question whose honest answer
+   is unflattering — against the same corpus. Coverage *drops* to 4 of 12,
+   which is the point: a harder format doesn't create evidence, and the
+   alternative is a tool that protects its coverage number by guessing.
 
 To run TrustDeck on your own questionnaires: install it from the marketplace
 listing, try demo mode, then let the Librarian run the
@@ -118,7 +126,7 @@ Tier 1+2 (~45 min total) covers all 17 CCM v4 domains — full CAIQ class.
 | Path | Contents |
 |---|---|
 | [agents/](agents/) | The five agents' public contracts and the pipeline's shared rules (full role specs ship with the product) |
-| [demo/](demo/) | The complete worked example: corpus, questionnaire (csv+xlsx), answers, auditor verdicts, coverage memos, gap register, answer library |
+| [demo/](demo/) | The complete worked examples (standard CAIQ-style run, the flywheel re-run, and the hostile-format gauntlet): corpus, questionnaire (csv+xlsx), answers, auditor verdicts, coverage memos, gap register, answer library |
 | relay-*.md/.csv/.json | The second worked example — Relay Field Systems, produced live by the deployed product (interview results, corpus, verdicts, completed questionnaire, memo) |
 | [benchmark/](benchmark/) | CAIQ-Lite (124 questions), the filled-in cold run, and the cold vs onboarded memos |
 | [trustdeck-onboarding-interview.md](trustdeck-onboarding-interview.md) | Tier 1 of the onboarding interview, published in full (Tiers 2–3 and the CCM v4 / SOC 2 / ISO 27001 / NIST CSF coverage map ship with the product) |
@@ -157,7 +165,10 @@ then $79. Two ways early users shape the product:
   them — which you should do — adds a few minutes.
 - **SIG:** TrustDeck fills in the SIG file your customer sends you; the
   public worked examples are CAIQ-format because SIG content is licensed
-  by Shared Assessments.
+  by Shared Assessments. Format flexibility is demonstrated instead by the
+  [format gauntlet](demo/acme-format-gauntlet-memo.md) — a custom
+  procurement sheet with its own column schema, compound questions, and a
+  Yes/No/Partial verdict column.
 
 ## Ground rules
 

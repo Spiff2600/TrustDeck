@@ -269,6 +269,46 @@ for f in LIVE_OUTPUT_ARTIFACTS:
     check(f"{f} — no demo watermark in live output artifact",
           not hits, f"found {hits}")
 
+print("== format gauntlet (hostile custom questionnaire) ==")
+gin = read_csv("demo/acme-format-gauntlet.csv")
+gout = read_csv("demo/acme-format-gauntlet-completed.csv")
+check("gauntlet input has 12 questions", len(gin) == 12, f"got {len(gin)}")
+check("gauntlet output has 12 rows", len(gout) == 12, f"got {len(gout)}")
+check("gauntlet output preserves the input's IDs and order",
+      [r["#"] for r in gin] == [r["#"] for r in gout])
+check("gauntlet input ships unanswered",
+      all(not r["Details & Evidence"].strip() for r in gin))
+check("gauntlet uses a non-CAIQ column schema",
+      "Requirement / Question" in gin[0] and "Question ID" not in gin[0])
+
+gg = [r for r in gout if r["Reviewer Notes"].startswith("\U0001F7E2")]
+gy = [r for r in gout if r["Reviewer Notes"].startswith("\U0001F7E1")]
+gr = [r for r in gout if r["Reviewer Notes"].startswith("\U0001F534")]
+check("gauntlet tags = 4/7/1",
+      (len(gg), len(gy), len(gr)) == (4, 7, 1),
+      f"got {len(gg)}/{len(gy)}/{len(gr)}")
+check("every evidenced gauntlet answer carries a citation",
+      all(re.search(r"\([^)]+\)", r["Details & Evidence"]) for r in gg))
+check("every gauntlet confirm names its missing fact in the answer text",
+      all("NEEDS OWNER INPUT" in r["Details & Evidence"]
+          or "routed to the owner" in r["Details & Evidence"]
+          or "owner decision" in r["Details & Evidence"] for r in gy))
+check("the liability/indemnification row is routed, not answered",
+      gr[0]["#"] == "5.1" and "Not answered by TrustDeck" in gr[0]["Details & Evidence"])
+check("no gauntlet answer claims CMK support",
+      not any("CMK" in r["Details & Evidence"] and "NEEDS OWNER INPUT" not in
+              r["Details & Evidence"] for r in gout))
+
+gmemo = read("demo/acme-format-gauntlet-memo.md")
+grt = len(gy) * 1 + len(gr) * 4
+check(f"gauntlet memo review time = {grt} min", f"~{grt} min" in gmemo)
+check("gauntlet memo tallies match the CSV",
+      f"{len(gg)} evidenced · {len(gy)} confirm · {len(gr)} routed" in gmemo)
+check("gauntlet memo states the coverage drop against the standard demo",
+      "4 of 12" in gmemo and "9 of 15" in gmemo)
+check("gauntlet memo carries the demo watermark",
+      "DEMO — Acme sample data" in gmemo)
+
 print()
 if FAILURES:
     print(f"{len(FAILURES)} consistency check(s) FAILED")
