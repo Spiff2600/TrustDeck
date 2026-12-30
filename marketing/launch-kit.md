@@ -29,6 +29,7 @@ Links used throughout:
    | Auditor downgrades (Acme) | 4 answers 🟢→🟡 | [`demo/acme-auditor-verdict.json`](../demo/acme-auditor-verdict.json) |
    | CAIQ-Lite cold | 55/124 cited (44%), 69 gaps | [`benchmark/caiq-lite-benchmark-memo.md`](../benchmark/caiq-lite-benchmark-memo.md) |
    | CAIQ-Lite onboarded | 118/124 (95%), 4 🟡, 2 🔴, ~12 min review vs ~496 min manual | [`benchmark/caiq-lite-benchmark-onboarded-memo.md`](../benchmark/caiq-lite-benchmark-onboarded-memo.md) |
+   | CAIQ-Lite onboarded, Relay | 116/124 (94%), 5 🟡, 3 🔴, ~17 min review | [`benchmark/caiq-lite-benchmark-relay-memo.md`](../benchmark/caiq-lite-benchmark-relay-memo.md) |
    | Interview effect | ~45-min interview closed 63 of 69 gaps | [`benchmark/caiq-lite-benchmark-onboarded-memo.md`](../benchmark/caiq-lite-benchmark-onboarded-memo.md) |
    | Relay live run | 9 🟢 / 4 🟡 / 2 🔴; Auditor removed 2 overclaims (Q5, Q10) | [`relay-coverage-memo.md`](../relay-coverage-memo.md), [`relay-auditor-verdict.json`](../relay-auditor-verdict.json) |
    | Price | $29 → $58 → $79 (steps at buyers 25 and 100) | [`marketplace-listing.md`](../marketplace-listing.md) |
@@ -45,11 +46,8 @@ Links used throughout:
    evidenced "no", and the CI that fails our own build. Never trade that for a
    generic "save 10 hours with AI" pitch.
 
-4. **Do not cite the second benchmark run (116/5/3) yet.** It lives in PR #7
-   (`benchmark/caiq-lite-benchmark-relay-memo.md`), which is still in review
-   and not on `main`. If asked, call it "a second benchmark run currently in
-   review." Once PR #7 merges, it becomes fair game — add it to the table above
-   first.
+4. **The second benchmark run (116/5/3) can be cited.** It is on `main` in
+   [`benchmark/caiq-lite-benchmark-relay-memo.md`](../benchmark/caiq-lite-benchmark-relay-memo.md).
 
 5. **Never post the raw Stripe link.** All purchase paths go through the
    listing, where the buyer sees the FAQ, the demo, and the ground rules
@@ -377,12 +375,11 @@ auditor verdicts sells themselves.
 7. **Reddit** — spaced roughly a week after launch, one sub at a time:
    r/SaaS first (variant A), then r/cybersecurity or r/msp (variant B) a few
    days later. Re-read each sub's self-promotion rules the day you post.
-8. **Awesome-list submissions** — all five verified to exist (2026-07):
+8. **Awesome-list submissions** — all four checked in December 2026:
    - [`hesreallyhim/awesome-claude-code`](https://github.com/hesreallyhim/awesome-claude-code)
      — note: uses an automated **issue-based** submission flow, not PRs; follow its CONTRIBUTING.md
    - [`e2b-dev/awesome-ai-agents`](https://github.com/e2b-dev/awesome-ai-agents)
    - [`Arudjreis/awesome-security-GRC`](https://github.com/Arudjreis/awesome-security-GRC)
-   - [`ethanolivertroy/awesome-grc-ai`](https://github.com/ethanolivertroy/awesome-grc-ai)
    - [`theopenlane/awesome-compliance`](https://github.com/theopenlane/awesome-compliance)
 
    Re-check each list's contribution rules before submitting; write the entry
@@ -408,5 +405,3 @@ auditor verdicts sells themselves.
 - **Don't argue with critics.** If a claim is challenged, check it against
   the artifact table in section 1. If they're right, that's a fabrication
   report — treat it as a release blocker, fix, and reply with the commit.
-- **Don't cite the 116/5/3 second benchmark** until PR #7 merges (ground
-  rule 4).
