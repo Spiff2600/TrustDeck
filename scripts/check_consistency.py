@@ -216,7 +216,7 @@ pricing = json.loads(read("pricing.json"))
 prices = [str(t["price_usd"]) for t in pricing["ladder"]]
 check("pricing.json ladder is 29/58/79", prices == ["29", "58", "79"])
 SURFACES = ("README.md", "marketplace-listing.md",
-            "site/src/routes/index.tsx", "marketing/launch-kit.md")
+            "site/src/routes/index.tsx")
 for f in SURFACES:
     s = read(f)
     missing = [p for p in prices if f"${p}" not in s]

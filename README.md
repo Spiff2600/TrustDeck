@@ -47,10 +47,9 @@ the Drafter wrote and the Auditor deleted:
   <img src="assets/auditor-says-no.svg" alt="Two real Auditor verdicts from the live Relay run: a plausible RBAC claim and a training/NDA claim, both deleted because the cited evidence didn't support them" width="880"/>
 </p>
 
-Every tool in this category publishes an accuracy number, and every one of
-them is self-graded. These verdicts are artifacts in the repo
-([relay-auditor-verdict.json](relay-auditor-verdict.json)) — you don't take
-the claim on faith, you re-run the numbers.
+You don't have to take these numbers on faith. The verdicts are artifacts in
+the repo ([relay-auditor-verdict.json](relay-auditor-verdict.json)), so you can
+re-run them yourself.
 
 All benchmark data is fictional demo data (Acme and Relay), watermarked
 and reproducible from the files in this repo — and
