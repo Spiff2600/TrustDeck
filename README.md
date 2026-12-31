@@ -51,8 +51,11 @@ You don't have to take these numbers on faith. The verdicts are artifacts in
 the repo ([relay-auditor-verdict.json](relay-auditor-verdict.json)), so you can
 re-run them yourself.
 
-All benchmark data is fictional demo data (Acme and Relay), watermarked
-and reproducible from the files in this repo — and
+All benchmark data is fictional demo data (Acme and Relay). Every document
+and answer library is labeled as demo data. The raw data files carry no
+label: the questionnaire and completed-answer CSVs and spreadsheets, and the
+auditor verdict files. Everything is reproducible from the files in this
+repo — and
 [checked in CI](.github/workflows/consistency.yml): every memo, register, and
 library must reconcile, or the build fails. We audit our own numbers the way
 the Auditor audits answers.
@@ -162,8 +165,8 @@ then $79. Two ways early users shape the product:
 
 - **TrustDeck drafts; you approve.** It will never fabricate a control you
   don't have — that's the point.
-- All Acme data is fictional and watermarked "DEMO — Acme sample data." It is
-  never cited on a real run.
+- All Acme data is fictional. Its documents are labeled as demo data, most
+  with the banner "DEMO — Acme sample data." It is never cited on a real run.
 - Legal and insurance questions are always routed to a human.
 - TrustDeck is an independent project. It is not a product of, or endorsed by, any employer.
 - Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md) and
