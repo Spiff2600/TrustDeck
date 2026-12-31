@@ -169,7 +169,7 @@ TrustDeck is a hobby project and is not for sale. Two ways to help:
 - All Acme data is fictional. Its documents are labeled as demo data, most
   with the banner "DEMO — Acme sample data." It is never cited on a real run.
 - Legal and insurance questions are always routed to a human.
-- TrustDeck is an independent project. It is not a product of, or endorsed by, any employer.
+- TrustDeck is a personal hobby project. It is not a product of, or endorsed by, any employer.
 - Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md) and
   [WORKFLOW.md](WORKFLOW.md). License: [scoped](LICENSE) — the demo data,
   benchmarks, and tooling are MIT so you can audit and reproduce everything;
@@ -178,4 +178,4 @@ TrustDeck is a hobby project and is not for sale. Two ways to help:
 
 ---
 
-<p align="center"><i>Built by a cloud security architect with 20+ years in IT, 15 in enterprise infrastructure, cloud and security, the last seven in federal security and identity — it answers the way auditors expect, because it was designed by someone who's sat on both sides of the table.</i></p>
+<p align="center"><i>Built by a cloud security architect with 20+ years in IT, 15 in enterprise infrastructure, cloud and security. A hobby project, built to learn.</i></p>
