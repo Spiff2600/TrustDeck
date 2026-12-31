@@ -36,7 +36,7 @@ Every answer is confidence-tagged:
 
 **The anchors:** enterprise questionnaire tools run $9,600–$23,000 per year. A freelancer charges $40–$200 to fill one questionnaire, once. TrustDeck is $29, one time — less than a single gig — and it's yours.
 
-For B2B SaaS founders, sales engineers, and fractional CISOs. Built by a cloud security architect with 15+ years in federal and enterprise environments (Zero Trust, FedRAMP, identity) — it answers the way auditors expect, because it was designed by someone who's sat on both sides of the table.
+For B2B SaaS founders, sales engineers, and fractional CISOs. Built by a cloud security architect with 20+ years in IT, 15 in enterprise infrastructure, cloud and security, the last seven in federal security and identity (Zero Trust, FedRAMP, identity) — it answers the way auditors expect, because it was designed by someone who's sat on both sides of the table.
 
 ⚠️ TrustDeck drafts; you approve. It will never fabricate a control you don't have. That's the point.
 

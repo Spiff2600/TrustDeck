@@ -174,4 +174,4 @@ then $79. Two ways early users shape the product:
 
 ---
 
-<p align="center"><i>Built by a cloud security architect with 15+ years in federal and enterprise environments — it answers the way auditors expect, because it was designed by someone who's sat on both sides of the table.</i></p>
+<p align="center"><i>Built by a cloud security architect with 20+ years in IT, 15 in enterprise infrastructure, cloud and security, the last seven in federal security and identity — it answers the way auditors expect, because it was designed by someone who's sat on both sides of the table.</i></p>
