@@ -19,6 +19,6 @@ that no demo-sourced evidence was used in the evidence packets it receives
 but MUST include the `corpus_mode` value in its draft metadata so downstream
 agents (Auditor, Assembler) can verify the data lineage.
 
-*The full role spec ships with the product on the marketplace. What's here
+*The full role spec is not published. What's here
 is the contract it's held to — see the shared rules in
 [README.md](README.md).*

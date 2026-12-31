@@ -44,7 +44,6 @@ All other content in this repository — including but not limited to:
 
   agents/                            (agent contracts and methodology)
   trustdeck-onboarding-interview.md  (onboarding interview)
-  marketplace-listing.md             (listing copy)
   README.md, CHANGELOG.md, and other repository documents
 
 is made source-visible for evaluation and audit purposes only. All rights
@@ -53,5 +52,5 @@ modify, redistribute, or use it to build, train, or operate a competing
 product or service without prior written permission from the copyright
 holder.
 
-Purchasing TrustDeck grants a license to use the product; it does not grant
-rights to the content above beyond those stated here.
+TrustDeck is not for sale. No license to use this content is sold or
+offered beyond the rights stated here.

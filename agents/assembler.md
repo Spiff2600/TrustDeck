@@ -11,6 +11,6 @@ every PARTIAL/NONE finding is logged to the Gap Register with enough detail
 to answer in one sitting; every approved answer joins the Answer Library for
 reuse on the next run.
 
-*The full role spec ships with the product on the marketplace. What's here
+*The full role spec is not published. What's here
 is the contract it's held to — see the shared rules in
 [README.md](README.md).*

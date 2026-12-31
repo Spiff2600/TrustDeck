@@ -39,7 +39,6 @@ BENCH_QUESTIONS = 124
 COLD_STRONG = 55
 COLD_GAPS = 69
 RELAY_BENCH_TAGS = (116, 5, 3)
-LADDER = ["29", "58", "79"]
 
 # Review-time estimate printed in every memo: 1 min per yellow, 4 min per red.
 MINUTES_PER_YELLOW = 1
@@ -64,8 +63,13 @@ STALE_CHECKED_FILES = (
     "benchmark/caiq-lite-benchmark-relay-memo.md",
 )
 
-SURFACES = ("README.md", "marketplace-listing.md",
-            "site/src/routes/index.tsx")
+SURFACES = ("README.md", "site/src/routes/index.tsx")
+
+# TrustDeck is a hobby project and is not for sale. These files and phrases
+# belonged to the old price ladder and must not come back.
+RETIRED_SALES_FILES = ("pricing.json", "marketplace-listing.md")
+SALES_PHRASES = ("$29", "$58", "$79", "buy now", "launch pricing",
+                 "cto.new/business/marketplace")
 
 RELAY_WATERMARK = "DEMO — Relay sample data"
 DEMO_WATERMARKS = ("DEMO — Acme sample data", RELAY_WATERMARK)
@@ -473,17 +477,17 @@ def check_relay_stale_facts(repo, rep):
                   f"found {hits}")
 
 
-def check_pricing_and_brand(repo, rep):
-    pricing = repo.read_json("pricing.json")
-    prices = [str(t["price_usd"]) for t in pricing["ladder"]]
-    rep.check(f"pricing.json ladder is {slashed(LADDER)}", prices == LADDER)
+def check_not_for_sale_and_brand(repo, rep):
+    for f in RETIRED_SALES_FILES:
+        rep.check(f"{f} is gone, the project is not for sale",
+                  not (repo.root / f).exists())
+    rep.check("README.md says the project is not for sale",
+              "not for sale" in repo.read("README.md"))
     for f in SURFACES:
         s = repo.read(f)
-        missing = [p for p in prices if f"${p}" not in s]
-        rep.check(f"{f} cites every ladder price", not missing,
-                  f"missing {missing}")
-        rep.check(f"{f} has no stale 'doubles to' pricing",
-                  "doubles to $" not in s)
+        found = [p for p in SALES_PHRASES if p in s.lower()]
+        rep.check(f"{f} has no price or buy link", not found,
+                  f"found {found}")
         rep.check(f"{f} carries no 'TrustDesk' brand misspelling",
                   "TrustDesk" not in s)
     rep.check("site.json businessName is TrustDeck",
@@ -493,7 +497,7 @@ def check_pricing_and_brand(repo, rep):
 def check_demo_watermarks(repo, rep):
     # Demo artifacts must self-identify with a watermark or demo category.
     # Non-demo output artifacts must NOT carry demo watermarks.
-    # Documentation files (agents/*.md, pricing.json, marketplace-listing.md)
+    # Documentation files (agents/*.md)
     # are exempt — they describe the rules rather than being output artifacts.
 
     # 1. Check that answer library JSON entries carry demo watermarks or category.
@@ -561,7 +565,7 @@ SECTIONS = [
     ("benchmark (relay onboarded)", [check_benchmark_relay]),
     ("relay demo (second worked example)",
      [check_relay_demo, check_relay_stale_facts]),
-    ("pricing & brand", [check_pricing_and_brand]),
+    ("not for sale & brand", [check_not_for_sale_and_brand]),
     ("corpus_mode guard — demo watermark integrity", [check_demo_watermarks]),
     ("README results table", [check_readme_results]),
 ]

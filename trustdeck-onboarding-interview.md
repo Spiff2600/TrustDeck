@@ -3,7 +3,7 @@
 The onboarding interview is how the Librarian builds your Trust Corpus:
 a conversational session, one domain at a time, that turns what you actually
 do into citable evidence. **Tier 1 (below, ~20 minutes) is published in full**
-so you can judge the quality before buying. Tiers 2–3 ship with the product:
+so you can judge the quality. Tiers 2–3 are not published:
 
 - **Tier 2 — Full coverage (Q21–Q44, ~25 min):** 24 questions extending the
   corpus to all 17 CCM v4 domains — governance & risk, change control,
@@ -95,5 +95,5 @@ upload credentials, keys, or secrets.
 
 *Tier 1 alone is enough to answer short questionnaires the same day — the
 [15-question demo](demo/acme-coverage-memo.md) runs on a Tier-1-grade
-corpus. For CAIQ-class coverage, the product's Librarian runs Tiers 2–3
+corpus. For CAIQ-class coverage, the Librarian runs Tiers 2–3
 as a scheduled follow-up.*

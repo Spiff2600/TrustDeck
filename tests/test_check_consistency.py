@@ -49,7 +49,8 @@ STALE_CHECKED = (
     "relay-answer-library.json", "relay-tier2-additions.md",
     RELAY_BENCH, RELAY_BENCH_MEMO,
 )
-SURFACES = ("README.md", "marketplace-listing.md", "site/src/routes/index.tsx")
+SURFACES = ("README.md", "site/src/routes/index.tsx")
+RETIRED_SALES_FILES = ("pricing.json", "marketplace-listing.md")
 NO_WATERMARK = (BENCH, COLD, ADDITIONS)
 README_ROWS = (
     ("Demo, run 1", MEMO1),
@@ -142,8 +143,10 @@ def both(*mutations):
     return mutate
 
 
-def set_ladder_price(data):
-    data["ladder"][1]["price_usd"] = 59
+def create(relpath, text):
+    def mutate(root):
+        fx.write_text(root, relpath, text)
+    return mutate
 
 
 # --- one way to break each rule ---------------------------------------------
@@ -266,10 +269,12 @@ BREAKS = [
      set_entry(RELAY_LIBRARY, "Q2", "watermark", "")),
     *[(f"{f} carries no stale simulated facts", append(f, "\nHosted on GCP.\n"))
       for f in STALE_CHECKED],
-    # pricing and brand
-    ("pricing.json ladder is 29/58/79", edit_json("pricing.json", set_ladder_price)),
-    *[(f"{f} cites every ladder price", sub(f, "$58", "$60")) for f in SURFACES],
-    *[(f"{f} has no stale 'doubles to' pricing", append(f, "\nThen it doubles to $58.\n"))
+    # not for sale, and brand
+    *[(f"{f} is gone, the project is not for sale", create(f, "Made-up file.\n"))
+      for f in RETIRED_SALES_FILES],
+    ("README.md says the project is not for sale",
+     sub("README.md", "not for sale", "a made-up status")),
+    *[(f"{f} has no price or buy link", append(f, "\nBuy now for $29.\n"))
       for f in SURFACES],
     *[(f"{f} carries no 'TrustDesk' brand misspelling", append(f, "\nTrustDesk\n"))
       for f in SURFACES],

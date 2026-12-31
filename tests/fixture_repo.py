@@ -249,9 +249,9 @@ README = """# TrustDeck (made-up fixture README)
 | [CAIQ-Lite, Relay onboarded](benchmark/caiq-lite-benchmark-relay-memo.md) (second corpus) | 124 | 116 (94%) | 5 | 3 | ~17 min |
 | [Relay demo](relay-coverage-memo.md) (second example) | 15 | 9 (60%) | 4 | 2 | ~12 min |
 
-## Pricing
+## Status
 
-$29 for the first buyers, then $58, then $79.
+A hobby project. It is not for sale.
 
 ## Other tables are ignored
 
@@ -261,16 +261,10 @@ $29 for the first buyers, then $58, then $79.
 """
 
 
-def build_pricing_and_brand(root):
-    write_json(root, "pricing.json", {"product": "TrustDeck", "ladder": [
-        {"price_usd": 29, "through_buyer": 25},
-        {"price_usd": 58, "through_buyer": 100},
-        {"price_usd": 79, "through_buyer": None}]})
+def build_not_for_sale_and_brand(root):
     write_text(root, "README.md", README)
-    write_text(root, "marketplace-listing.md",
-               "Made-up listing. $29, then $58, then $79.\n")
     write_text(root, "site/src/routes/index.tsx",
-               "// Made-up fixture page: $29, then $58, then $79.\n")
+               "// Made-up fixture page. Not for sale.\n")
     write_json(root, "site/site.json", {"businessName": "TrustDeck"})
 
 
@@ -280,5 +274,5 @@ def build(root):
     build_acme_benchmark(root)
     build_relay_benchmark(root)
     build_relay_demo(root)
-    build_pricing_and_brand(root)
+    build_not_for_sale_and_brand(root)
     return root

@@ -1,5 +1,12 @@
 # TrustDeck Changelog
 
+## 2026-12-30: not for sale
+
+- TrustDeck is now a hobby project. It is not for sale.
+- Removed the price ladder, the marketplace listing copy, and every buy link.
+- The consistency check now fails if a price or a buy link comes back.
+- The entries below are history. They describe the project as it was then.
+
 ## v1.0.0 (2026-07-05) — Initial Release
 
 **What's new:**

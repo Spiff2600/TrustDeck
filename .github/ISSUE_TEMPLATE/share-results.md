@@ -22,6 +22,6 @@ labels: ["results"]
 
 **Anything the Auditor caught?** <!-- overclaims downgraded, escalations that saved you -->
 
-**One-line quote we may use in the listing (optional):**
+**One-line quote we may use in the README (optional):**
 
 - [ ] You may quote the line above (with role, no name — e.g. "fractional CISO, B2B SaaS")

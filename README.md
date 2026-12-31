@@ -9,6 +9,9 @@
   <a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-3ddc84.svg" alt="PRs welcome"/></a>
 </p>
 
+> **Status: hobby project.** I build TrustDeck to learn. It is not for sale,
+> and there is nothing to buy or install.
+
 Enterprise deal on the line, and procurement just sent a 212-question
 security questionnaire. That's 10–15 hours of your week — $1,000+ of anyone's
 time — and it'll happen again next month.
@@ -109,34 +112,32 @@ The repo ships a complete worked example against a fictional company:
    [run 2](demo/acme-demo-completed-run2.csv) hits 13/15 🟢 with a ~2-minute
    review.
 
-To run TrustDeck on your own questionnaires: install it from the marketplace
-listing, try demo mode, then let the Librarian run the
-[20-minute onboarding interview](trustdeck-onboarding-interview.md) to build
-your real Trust Corpus. Tier 1 handles short questionnaires the same day;
-Tier 1+2 (~45 min total) covers all 17 CCM v4 domains — full CAIQ class.
+TrustDeck is not available to buy or install. This repo is here so you can
+read the method and check the numbers. On a real corpus, the Librarian would
+first run the [20-minute onboarding interview](trustdeck-onboarding-interview.md).
+Tier 1 handles short questionnaires; Tier 1+2 (~45 min total) covers all 17
+CCM v4 domains — full CAIQ class.
 
 ## What's in this repo
 
 | Path | Contents |
 |---|---|
-| [agents/](agents/) | The five agents' public contracts and the pipeline's shared rules (full role specs ship with the product) |
+| [agents/](agents/) | The five agents' public contracts and the pipeline's shared rules (the full role specs are not published) |
 | [demo/](demo/) | The complete worked example: corpus, questionnaire (csv+xlsx), answers, auditor verdicts, coverage memos, gap register, answer library |
 | relay-*.md/.csv/.json | The second worked example — Relay Field Systems, produced live by the deployed product (interview results, corpus, verdicts, completed questionnaire, memo) |
 | [benchmark/](benchmark/) | CAIQ-Lite (124 questions), the filled-in cold run, and the cold vs onboarded memos |
-| [trustdeck-onboarding-interview.md](trustdeck-onboarding-interview.md) | Tier 1 of the onboarding interview, published in full (Tiers 2–3 and the CCM v4 / SOC 2 / ISO 27001 / NIST CSF coverage map ship with the product) |
-| [marketplace-listing.md](marketplace-listing.md) | Listing copy and FAQ |
+| [trustdeck-onboarding-interview.md](trustdeck-onboarding-interview.md) | Tier 1 of the onboarding interview, published in full (Tiers 2–3 and the CCM v4 / SOC 2 / ISO 27001 / NIST CSF coverage map are not published) |
 | [scripts/](scripts/) | `check_consistency.py` — the CI-enforced cross-artifact number checks |
 | [SECURITY.md](SECURITY.md) | Data handling: what to upload, what never to, and how demo data is isolated |
 
-## Early adopters
+## Feedback
 
-TrustDeck is at launch pricing: $29 for the first 25 buyers, then $58,
-then $79. Two ways early users shape the product:
+TrustDeck is a hobby project and is not for sale. Two ways to help:
 
 - **[📊 Share your results](../../issues/new?template=share-results.md)** —
   post your Coverage Memo numbers from a real run (stats only, nothing
   confidential). Real-world results are the one proof this repo's demo can't
-  generate, and the best ones go in the listing.
+  generate.
 - **[🚨 Report a fabrication](../../issues/new?template=report-fabrication.md)** —
   if TrustDeck ever claims something your evidence doesn't support, that
   report is a release blocker. Holding us to the zero-fabrication promise is

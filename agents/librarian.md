@@ -24,6 +24,6 @@ at run start and enforces it on every evidence retrieval:
 - **`demo` mode:** Normal operation — demo evidence is allowed. This is the
   mode used for worked examples, benchmarks, and trial runs.
 
-*The full role spec ships with the product on the marketplace. What's here
+*The full role spec is not published. What's here
 is the contract it's held to — see the shared rules in
 [README.md](README.md).*

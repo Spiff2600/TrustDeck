@@ -3,7 +3,7 @@
 The five agents that make up the TrustDeck team, in pipeline order. What's
 published here is each agent's **public contract** — its mission and the
 non-negotiable rules it's held to. The full role specs (the prompts that
-implement these contracts) ship with the product on the marketplace; the
+implement these contracts) are not published; the
 demo artifacts in [demo/](../demo/) show the contracts being honored in
 practice.
 

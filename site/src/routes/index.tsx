@@ -1,6 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-const LISTING = "https://cto.new/business/marketplace/j-s-team-trustdesk-13d1";
 const EMAIL = "trustdesk-7f0d0efa@ctomail.io";
 const GITHUB_REPO = "https://github.com/Spiff2600/TrustDeck";
 
@@ -14,7 +13,7 @@ function Home() {
       {/* Hero */}
       <div className="mb-6">
         <span className="rounded-full bg-green-100 px-3 py-1 text-sm font-medium text-green-700 dark:bg-green-950 dark:text-green-300">
-          Now available
+          Hobby project, not for sale
         </span>
       </div>
       <h1 className="max-w-3xl text-4xl font-bold tracking-tight sm:text-6xl">
@@ -30,10 +29,10 @@ function Home() {
       {/* CTA */}
       <div className="mt-8 flex flex-wrap justify-center gap-4">
         <a
-          href={LISTING}
+          href={GITHUB_REPO}
           className="rounded-lg bg-indigo-600 px-6 py-3 text-base font-semibold text-white shadow hover:bg-indigo-500"
         >
-          Buy now — $29
+          See the repo
         </a>
         <a
           href={`mailto:${EMAIL}`}
@@ -215,8 +214,8 @@ function Home() {
               a: "No — that's the entire design. The Auditor is a hostile reviewer who checks every answer against your actual evidence. Answers with no evidence get tagged 🔴 and routed to you. A fabricated answer is a contract breach waiting to happen, and TrustDeck won't do it.",
             },
             {
-              q: "What do I need to provide?",
-              a: "Nothing beyond the marketplace — demo mode works out of the box with the included Acme sample files. Your first real run just needs the 20-minute onboarding interview plus your existing policies and docs.",
+              q: "Can I buy or install it?",
+              a: "No. TrustDeck is a hobby project and is not for sale. The public repo has the worked examples and the numbers behind them.",
             },
             {
               q: "Does it support SIG, CAIQ, and custom Excel?",
@@ -227,12 +226,8 @@ function Home() {
               a: "The public repo (github.com/Spiff2600/TrustDeck) contains the complete worked examples: input questionnaires, the corpus they answered from, every answer with its citation, the Auditor's per-question verdicts, and both benchmark runs. The repo's CI fails if any published number stops reconciling with the artifacts.",
             },
             {
-              q: "Why is it only $29?",
-              a: "Launch pricing: the first 25 buyers pay $29, then $58, then $79 final. A 200-question review costs 10–15 hours of your time — even at $79 this pays for itself ~15×.",
-            },
-            {
               q: "How does demo mode work?",
-              a: "TrustDeck comes with a sample Acme corpus. Upload the demo questionnaire and see a fully worked Coverage Memo in under 10 minutes — no setup.",
+              a: "The repo includes a sample Acme corpus, a demo questionnaire, and the fully worked Coverage Memo it produced. You can read the whole run in about 10 minutes.",
             },
             {
               q: "What happens to my data?",
@@ -250,16 +245,13 @@ function Home() {
       {/* Final CTA */}
       <div className="mt-20 mb-12">
         <a
-          href={LISTING}
+          href={GITHUB_REPO}
           className="rounded-lg bg-indigo-600 px-8 py-4 text-lg font-semibold text-white shadow hover:bg-indigo-500"
         >
-          Get TrustDeck — $29
+          See the repo
         </a>
         <p className="mt-3 text-sm text-gray-500">
-          One questionnaire saves $500+ of internal labor. Keeps getting better.
-        </p>
-        <p className="mt-2 text-sm text-gray-500">
-          Bought it? <a href={`mailto:${EMAIL}?subject=TrustDeck%20receipt`} className="underline hover:text-gray-600">Email us your receipt</a> for onboarding help and lifetime updates.
+          A hobby project, built to learn. Not for sale.
         </p>
       </div>
 

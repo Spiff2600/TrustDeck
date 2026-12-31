@@ -24,6 +24,6 @@ suggests a demo/sample/fictional corpus, the Auditor MUST escalate the
 draft with a `demo-leak` block reason. This is the Auditor's second line of
 defense after the Librarian's enforcement.
 
-*The full role spec ships with the product on the marketplace. What's here
+*The full role spec is not published. What's here
 is the contract it's held to — see the shared rules in
 [README.md](README.md).*
