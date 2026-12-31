@@ -165,6 +165,7 @@ then $79. Two ways early users shape the product:
 - All Acme data is fictional and watermarked "DEMO — Acme sample data." It is
   never cited on a real run.
 - Legal and insurance questions are always routed to a human.
+- TrustDeck is an independent project. It is not a product of, or endorsed by, any employer.
 - Contributions: see [CONTRIBUTING.md](CONTRIBUTING.md) and
   [WORKFLOW.md](WORKFLOW.md). License: [scoped](LICENSE) — the demo data,
   benchmarks, and tooling are MIT so you can audit and reproduce everything;
