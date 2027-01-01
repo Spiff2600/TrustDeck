@@ -34,6 +34,13 @@ COMPLETED_COLUMNS = BENCH_COLUMNS + ["Vendor Response", "Confidence"]
 
 NEEDS_INPUT = "NEEDS OWNER INPUT"
 
+GAUNTLET_IDS = ["1.1", "1.2", "2.1a", "2.2", "SEC-07", "3.1", "4.1", "4.2",
+                "5.1", "6.1", "7.1", "8.1"]
+GAUNTLET_GREEN = {"1.1", "1.2", "2.2", "7.1"}
+GAUNTLET_RED = {"5.1"}
+GAUNTLET_COLUMNS = ["#", "Domain", "Requirement / Question",
+                    "Response (Yes/No/Partial/N/A)", "Details & Evidence"]
+
 
 def write_text(root, relpath, text):
     path = root / relpath
@@ -72,6 +79,39 @@ def demo_row(qid, response, notes):
     return {"Question ID": qid, "Category": "Example",
             "Question": f"Made-up question {qid}?",
             "Vendor Response": response, "Reviewer Notes": notes}
+
+
+def build_format_gauntlet(root):
+    asked, done = [], []
+    for n, qid in enumerate(GAUNTLET_IDS, start=1):
+        base = {"#": qid, "Domain": "Example",
+                "Requirement / Question": f"Made-up requirement {qid}?"}
+        asked.append(dict(base, **{"Response (Yes/No/Partial/N/A)": "",
+                                   "Details & Evidence": ""}))
+        if qid in GAUNTLET_GREEN:
+            verdict, notes = "Yes", f"{GREEN} evidenced"
+            details = f"Made-up answer {n}. (Example Policy v1, section {n})"
+        elif qid in GAUNTLET_RED:
+            verdict, notes = "Routed", f"{RED} routed (contract term)"
+            details = "Not answered by TrustDeck: a made-up contract term."
+        else:
+            verdict, notes = "Partial", f"{YELLOW} partial, confirm"
+            details = (f"Made-up partial answer {n}. (Example Policy v1) "
+                       f"{NEEDS_INPUT}: confirm the missing detail.")
+        done.append(dict(base, **{"Response (Yes/No/Partial/N/A)": verdict,
+                                  "Details & Evidence": details,
+                                  "Reviewer Notes": notes}))
+    write_csv(root, "demo/acme-format-gauntlet.csv", GAUNTLET_COLUMNS, asked)
+    write_csv(root, "demo/acme-format-gauntlet-completed.csv",
+              GAUNTLET_COLUMNS + ["Reviewer Notes"], done)
+    write_text(root, "demo/acme-format-gauntlet-memo.md", (
+        "# Made-up gauntlet memo (fixture)\n"
+        f"> **{ACME_WATERMARK}.** Made-up test data.\n\n"
+        "**Result:** 4 evidenced \u00b7 7 confirm \u00b7 1 routed\n\n"
+        "Your review time: ~11 min\n\n"
+        "Coverage drops from 9 of 15 to 4 of 12.\n\n"
+        "| Tag | Count |\n|---|---|\n"
+        "| evidenced | 4 (33%) |\n| confirm | 7 (58%) |\n| routed | 1 (8%) |\n"))
 
 
 def build_acme_demo(root):
@@ -244,6 +284,7 @@ README = """# TrustDeck (made-up fixture README)
 |---|---|---|---|---|---|
 | [Demo, run 1](demo/acme-coverage-memo.md) (cold corpus) | 15 | 9 (60%) | 4 | 2 | ~12 min |
 | [Demo, run 2](demo/acme-coverage-memo-run2.md) (gaps answered) | 15 | 13 (87%) | 2 | 0 | ~2 min |
+| [Format gauntlet](demo/acme-format-gauntlet-memo.md) (custom format) | 12 | 4 (33%) | 7 | 1 | ~11 min |
 | [CAIQ-Lite, cold](benchmark/caiq-lite-benchmark-memo.md) (cold) | 124 | 55 (44%) | 0 | 69 | ~276 min |
 | [CAIQ-Lite, onboarded](benchmark/caiq-lite-benchmark-onboarded-memo.md) (interview) | 124 | 118 (95%) | 4 | 2 | ~12 min |
 | [CAIQ-Lite, Relay onboarded](benchmark/caiq-lite-benchmark-relay-memo.md) (second corpus) | 124 | 116 (94%) | 5 | 3 | ~17 min |
@@ -271,6 +312,7 @@ def build_not_for_sale_and_brand(root):
 def build(root):
     """Write the whole made-up tree under `root` and return `root`."""
     build_acme_demo(root)
+    build_format_gauntlet(root)
     build_acme_benchmark(root)
     build_relay_benchmark(root)
     build_relay_demo(root)

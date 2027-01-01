@@ -44,6 +44,15 @@ RELAY_BENCH_TAGS = (116, 5, 3)
 MINUTES_PER_YELLOW = 1
 MINUTES_PER_RED = 4
 
+# The format gauntlet: a custom procurement sheet answered from the Acme
+# corpus. Twelve questions do not split into whole percents that sum to 100,
+# so its memo is checked for matching counts and percents, not for the sum.
+GAUNTLET_QUESTIONS = 12
+GAUNTLET_TAGS = (4, 7, 1)
+GAUNTLET_LEGAL_ROW = "5.1"
+GAUNTLET_OPEN_PHRASES = ("NEEDS OWNER INPUT", "routed to the owner",
+                         "owner decision")
+
 LEGAL_QUESTIONS = ("Q14", "Q15")
 NEEDS_INPUT = "NEEDS OWNER INPUT"
 
@@ -274,6 +283,73 @@ def check_demo_run2(repo, rep):
               f"got {slashed(tags)}")
     check_memo(rep, "run2", repo.read("demo/acme-coverage-memo-run2.md"), tags,
                DEMO_QUESTIONS)
+
+
+def check_format_gauntlet(repo, rep):
+    """A custom, non-CAIQ questionnaire answered from the same Acme corpus."""
+    asked = repo.read_csv("demo/acme-format-gauntlet.csv")
+    done = repo.read_csv("demo/acme-format-gauntlet-completed.csv")
+    memo = repo.read("demo/acme-format-gauntlet-memo.md")
+
+    rep.check(f"gauntlet input has {GAUNTLET_QUESTIONS} questions",
+              len(asked) == GAUNTLET_QUESTIONS, f"got {len(asked)}")
+    rep.check(f"gauntlet output has {GAUNTLET_QUESTIONS} rows",
+              len(done) == GAUNTLET_QUESTIONS, f"got {len(done)}")
+    rep.check("gauntlet output preserves the input's IDs and order",
+              [r["#"] for r in asked] == [r["#"] for r in done])
+    rep.check("gauntlet input ships unanswered",
+              all(not r["Details & Evidence"].strip() for r in asked))
+    columns = list(asked[0].keys()) if asked else []
+    rep.check("gauntlet uses a non-CAIQ column schema",
+              "Requirement / Question" in columns
+              and "Question ID" not in columns, f"columns: {columns}")
+
+    tags = tag_counts(done, "Reviewer Notes")
+    rep.check(f"gauntlet tags = {slashed(GAUNTLET_TAGS)}",
+              tags == GAUNTLET_TAGS, f"got {slashed(tags)}")
+    uncited = [r["#"] for r in done
+               if r["Reviewer Notes"].startswith(GREEN)
+               and not re.search(r"\([^)]+\)", r["Details & Evidence"])]
+    rep.check("every evidenced gauntlet answer carries a citation",
+              not uncited, f"no citation: {uncited}")
+    unnamed = [r["#"] for r in done
+               if r["Reviewer Notes"].startswith(YELLOW)
+               and not any(p in r["Details & Evidence"]
+                           for p in GAUNTLET_OPEN_PHRASES)]
+    rep.check("every gauntlet confirm names its missing fact in the answer text",
+              not unnamed, f"missing: {unnamed}")
+    legal = [r for r in done if r["#"] == GAUNTLET_LEGAL_ROW]
+    rep.check("the liability/indemnification row is routed, not answered",
+              len(legal) == 1
+              and legal[0]["Reviewer Notes"].startswith(RED)
+              and "Not answered by TrustDeck" in legal[0]["Details & Evidence"])
+    claims = [r["#"] for r in done
+              if "CMK" in r["Details & Evidence"]
+              and NEEDS_INPUT not in r["Details & Evidence"]]
+    rep.check("no gauntlet answer claims CMK support", not claims,
+              f"claims: {claims}")
+
+    headline = f"{tags[0]} evidenced · {tags[1]} confirm · {tags[2]} routed"
+    rep.check("gauntlet memo headline matches CSV tags", headline in memo,
+              f"expected {headline!r}")
+    tallies = memo_tallies(memo)[:3]
+    rep.check("gauntlet memo tallies match CSV tags",
+              tuple(c for c, _ in tallies) == tags,
+              f"memo says {tallies}, CSV {slashed(tags)}")
+    rep.check("gauntlet memo percentages match its counts",
+              len(tallies) == 3
+              and [p for _, p in tallies]
+              == [rounded_pct(c, GAUNTLET_QUESTIONS) for c, _ in tallies],
+              f"memo says {tallies}")
+    minutes = review_minutes(GAUNTLET_TAGS[1], GAUNTLET_TAGS[2])
+    stated = stated_review_minutes(memo)
+    rep.check(f"gauntlet memo review time = {minutes} min", stated == minutes,
+              f"memo says {stated}")
+    rep.check("gauntlet memo states the coverage drop against the standard demo",
+              f"{GAUNTLET_TAGS[0]} of {GAUNTLET_QUESTIONS}" in memo
+              and f"{RUN1_TAGS[0]} of {DEMO_QUESTIONS}" in memo)
+    rep.check("gauntlet memo carries the demo watermark",
+              DEMO_WATERMARKS[0] in memo)
 
 
 def check_answer_library(repo, rep):
@@ -559,6 +635,7 @@ def check_readme_results(repo, rep):
 SECTIONS = [
     ("demo run 1", [check_demo_run1]),
     ("demo run 2", [check_demo_run2]),
+    ("format gauntlet (custom questionnaire)", [check_format_gauntlet]),
     ("answer library", [check_answer_library]),
     ("benchmark (cold)", [check_benchmark_cold]),
     ("benchmark (onboarded)", [check_benchmark_onboarded]),

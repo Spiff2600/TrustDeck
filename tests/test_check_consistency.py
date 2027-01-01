@@ -28,6 +28,9 @@ LIBRARY = "demo/acme-answer-library.json"
 MEMO1 = "demo/acme-coverage-memo.md"
 MEMO2 = "demo/acme-coverage-memo-run2.md"
 REGISTER = "demo/acme-gap-register.md"
+GAUNTLET_IN = "demo/acme-format-gauntlet.csv"
+GAUNTLET_OUT = "demo/acme-format-gauntlet-completed.csv"
+GAUNTLET_MEMO = "demo/acme-format-gauntlet-memo.md"
 BENCH = "benchmark/caiq-lite-benchmark.csv"
 COLD = "benchmark/caiq-lite-benchmark-completed.csv"
 COLD_MEMO = "benchmark/caiq-lite-benchmark-memo.md"
@@ -55,6 +58,7 @@ NO_WATERMARK = (BENCH, COLD, ADDITIONS)
 README_ROWS = (
     ("Demo, run 1", MEMO1),
     ("Demo, run 2", MEMO2),
+    ("Format gauntlet", GAUNTLET_MEMO),
     ("CAIQ-Lite, cold", COLD_MEMO),
     ("CAIQ-Lite, onboarded", ONBOARDED_MEMO),
     ("CAIQ-Lite, Relay onboarded", RELAY_BENCH_MEMO),
@@ -176,6 +180,35 @@ BREAKS = [
      both(sub(MEMO2, "13 (87%)", "13 (80%)"), sub(MEMO2, "2 (13%)", "2 (20%)"))),
     ("run2 memo review time = 2 min",
      sub(MEMO2, "Your review time: ~2 min", "Your review time: ~9 min")),
+    # format gauntlet
+    ("gauntlet input has 12 questions", drop_last_row(GAUNTLET_IN)),
+    ("gauntlet output has 12 rows", drop_last_row(GAUNTLET_OUT)),
+    ("gauntlet output preserves the input's IDs and order",
+     set_cell(GAUNTLET_OUT, "#", "1.1", "#", "9.9")),
+    ("gauntlet input ships unanswered",
+     set_cell(GAUNTLET_IN, "#", "1.1", "Details & Evidence", "Made-up early answer.")),
+    ("gauntlet uses a non-CAIQ column schema",
+     sub(GAUNTLET_IN, "Requirement / Question", "Question")),
+    ("gauntlet tags = 4/7/1",
+     set_cell(GAUNTLET_OUT, "#", "1.1", "Reviewer Notes", f"{fx.YELLOW} partial")),
+    ("every evidenced gauntlet answer carries a citation",
+     set_cell(GAUNTLET_OUT, "#", "1.1", "Details & Evidence", "Made-up answer with no source.")),
+    ("every gauntlet confirm names its missing fact in the answer text",
+     set_cell(GAUNTLET_OUT, "#", "2.1a", "Details & Evidence", "Probably yes. (Example Policy v1)")),
+    ("the liability/indemnification row is routed, not answered",
+     set_cell(GAUNTLET_OUT, "#", "5.1", "Details & Evidence", "Yes, unlimited.")),
+    ("no gauntlet answer claims CMK support",
+     set_cell(GAUNTLET_OUT, "#", "1.1", "Details & Evidence", "CMK is supported. (Example Policy v1)")),
+    ("gauntlet memo headline matches CSV tags",
+     sub(GAUNTLET_MEMO, "4 evidenced", "5 evidenced")),
+    ("gauntlet memo tallies match CSV tags", sub(GAUNTLET_MEMO, "4 (33%)", "5 (33%)")),
+    ("gauntlet memo percentages match its counts",
+     sub(GAUNTLET_MEMO, "7 (58%)", "7 (59%)")),
+    ("gauntlet memo review time = 11 min", sub(GAUNTLET_MEMO, "~11 min", "~10 min")),
+    ("gauntlet memo states the coverage drop against the standard demo",
+     sub(GAUNTLET_MEMO, "4 of 12", "5 of 12")),
+    ("gauntlet memo carries the demo watermark",
+     sub(GAUNTLET_MEMO, fx.ACME_WATERMARK, "Sample data")),
     # answer library
     ("library has 15 entries", drop_last_entry(LIBRARY)),
     *[(f"library {qid} (corpus) matches approved verdict text",
@@ -443,7 +476,7 @@ def test_has_closing_citation(checker, answer, expected):
 def test_readme_result_rows_parses_only_the_results_section(checker):
     rows, malformed = checker.readme_result_rows(fx.README)
     assert malformed == []
-    assert len(rows) == 6
+    assert len(rows) == len(README_ROWS)
     assert rows[0] == {"name": "Demo, run 1", "memo": MEMO1, "questions": 15,
                        "green": 9, "pct": 60, "yellow": 4, "red": 2, "minutes": 12}
 
